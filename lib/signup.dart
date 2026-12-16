@@ -74,6 +74,7 @@ class _SignUpPageState extends State<SignUpPage> {
           const SizedBox(height: 24),
           TextFormField(
             controller: _nameController,
+            autovalidateMode: AutovalidateMode.onUserInteractionIfError,
             validator: (value) =>
                 (value ?? '').trim().isEmpty ? 'Name is required' : null,
             decoration: const InputDecoration(
@@ -85,6 +86,7 @@ class _SignUpPageState extends State<SignUpPage> {
           TextFormField(
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,
+            autovalidateMode: AutovalidateMode.onUserInteractionIfError,
             validator: validateEmail,
             decoration: const InputDecoration(
               labelText: 'Email',
@@ -95,6 +97,7 @@ class _SignUpPageState extends State<SignUpPage> {
           TextFormField(
             controller: _passwordController,
             obscureText: true,
+            autovalidateMode: AutovalidateMode.onUserInteractionIfError,
             validator: validatePassword,
             onFieldSubmitted: (_) => _signUp(),
             decoration: const InputDecoration(

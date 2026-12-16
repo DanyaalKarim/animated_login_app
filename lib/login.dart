@@ -84,6 +84,7 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
+                  autovalidateMode: AutovalidateMode.onUserInteractionIfError,
                   validator: validateEmail,
                   onChanged: (_) => _hideError(),
                   decoration: const InputDecoration(
@@ -95,6 +96,7 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: !_showPassword,
+                  autovalidateMode: AutovalidateMode.onUserInteractionIfError,
                   validator: validatePassword,
                   onChanged: (_) => _hideError(),
                   onFieldSubmitted: (_) => _login(),

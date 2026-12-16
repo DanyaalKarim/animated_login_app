@@ -22,6 +22,8 @@ void main() {
       'test@example.com',
     );
     await tester.enterText(find.byType(TextFormField).at(2), 'secret123');
+    await tester.pumpAndSettle();
+    expect(find.text('Name is required'), findsNothing);
     await tester.ensureVisible(signUp);
     await tester.tap(signUp);
     await tester.pumpAndSettle();
